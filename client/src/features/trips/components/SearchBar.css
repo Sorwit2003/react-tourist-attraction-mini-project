@@ -1,0 +1,20 @@
+.search-bar {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto 40px;
+  }
+  
+  .search-bar__input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    font: inherit;
+    text-align: center;
+    outline: none;
+  }
+  
+  .search-bar__input:focus {
+    border-bottom-color: #4a98d0;
+  }
