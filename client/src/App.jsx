@@ -1,3 +1,4 @@
+import { addKeyword } from "./features/trips/utils/addKeyword";
 import TripList from "./features/trips/components/TripList";
 import { useState } from "react";
 import SearchBar from "./features/trips/components/SearchBar";
@@ -12,7 +13,10 @@ function App() {
       <h1 className="page-title">เที่ยวไหนดี</h1>
       <SearchBar searchText={searchText} onSearchTextChange={setSearchText} />
       {errorMessage && <p>{errorMessage}</p>}
-      <TripList trips={trips} />
+      <TripList
+  trips={trips}
+  onTagClick={(tag) => setSearchText((current) => addKeyword(current, tag))}
+/>
     </main>
   );
 }

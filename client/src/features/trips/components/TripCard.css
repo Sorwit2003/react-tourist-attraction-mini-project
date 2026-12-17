@@ -48,4 +48,42 @@
     .trip-card {
       grid-template-columns: 1fr;
     }
+
+    .trip-card__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+        color: #777;
+      }
+      
+      .trip-card__tag {
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      
+      .trip-card__footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+      }
+      
+      .copy-link-button {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        border: 1px solid #4a98d0;
+        border-radius: 50%;
+        background: #fff;
+        color: #4a98d0;
+        cursor: pointer;
+      }
   }

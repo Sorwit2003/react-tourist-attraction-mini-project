@@ -1,9 +1,11 @@
 import ExternalLink from "../../../components/ExternalLink";
 import { truncateText } from "../utils/truncateText";
+import CopyLinkButton from "./CopyLinkButton";
 import TripPhotos from "./TripPhotos";
+import TripTags from "./TripTags";
 import "./TripCard.css";
 
-function TripCard({ trip }) {
+function TripCard({ trip, onTagClick }) {
   const [coverPhoto, ...otherPhotos] = trip.photos;
 
   return (
@@ -17,7 +19,11 @@ function TripCard({ trip }) {
         <ExternalLink href={trip.url} className="trip-card__read-more">
           อ่านต่อ
         </ExternalLink>
-        <TripPhotos photos={otherPhotos.slice(0, 3)} title={trip.title} />
+        <TripTags tags={trip.tags} onTagClick={onTagClick} />
+        <div className="trip-card__footer">
+          <TripPhotos photos={otherPhotos.slice(0, 3)} title={trip.title} />
+          <CopyLinkButton url={trip.url} />
+        </div>
       </div>
     </article>
   );
